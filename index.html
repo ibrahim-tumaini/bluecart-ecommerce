@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlueCart - E-commerce Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <div class="logo">BlueCart</div>
+      <input type="text" id="search" placeholder="Search products...">
+    </div>
+    <div class="header-right">
+      <div class="user">👤 Profile</div>
+      <div class="cart" onclick="toggleCartModal()">🛒 <span id="cart-count">0</span></div>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h3>Categories</h3>
+      <ul id="category-list">
+        <li onclick="filterCategory('All')">All</li>
+        <li onclick="filterCategory('Electronics')">Electronics</li>
+        <li onclick="filterCategory('Accessories')">Accessories</li>
+        <li onclick="filterCategory('Gadgets')">Gadgets</li>
+      </ul>
+    </aside>
+
+    <!-- Product Grid -->
+    <main class="products" id="products"></main>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="cart-modal">
+    <div class="cart-content">
+      <h2>Your Cart</h2>
+      <ul id="cart-items"></ul>
+      <p id="cart-total"></p>
+      <button onclick="checkout()">Checkout</button>
+      <button class="close-btn" onclick="toggleCartModal()">Close</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 BlueCart. All Rights Reserved.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
